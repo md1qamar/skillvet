@@ -1,0 +1,44 @@
+{
+  "name": "skillvet",
+  "version": "0.1.0",
+  "description": "Pre-install security scanner, broken-reference auditor, token-budget profiler, and cross-agent spec linter for SKILL.md agent skills.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "skillvet": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "test": "npm run build && npx tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js"
+  },
+  "keywords": [
+    "agent-skills",
+    "skill-md",
+    "ai-agents",
+    "security-scanner",
+    "prompt-injection",
+    "linter",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "sarif"
+  ],
+  "author": "md1qamar",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.8.0"
+  }
+}
