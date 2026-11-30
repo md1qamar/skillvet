@@ -24,7 +24,83 @@ SkillVet audits an entire skill folder or monorepo tree in milliseconds and assi
 
 ---
 
-## Quick Start
+## GitHub Action (CI / GitHub Marketplace)
+
+Run SkillVet automatically on every pull request to block unsafe `SKILL.md` bundles, annotate risky lines inline, publish a Job Summary table, and optionally upload SARIF results to GitHub Code Scanning.
+
+### Quick Workflow Setup
+
+```yaml
+name: SkillVet Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  skillvet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit SKILL.md bundles
+        uses: md1qamar/skillvet@v0.2.0
+        with:
+          path: '.'
+          fail-on: high
+```
+
+### With SARIF Code Scanning Upload
+
+```yaml
+      - name: Audit SKILL.md bundles
+        id: skillvet
+        uses: md1qamar/skillvet@v0.2.0
+        with:
+          path: './skills'
+          fail-on: high
+          sarif-file: skillvet.sarif
+          json-file: skillvet.json
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.skillvet.outputs.sarif-file }}
+```
+
+### Action Inputs
+
+| Input | Default | Description |
+| --- | --- | --- |
+| `path` | `.` | Path to a `SKILL.md` file, skill folder, or repository tree |
+| `fail-on` | `high` | Minimum severity to fail workflow (`critical`, `high`, `medium`, `none`) |
+| `sarif-file` | `""` | Optional output path to write SARIF v2.1.0 report |
+| `json-file` | `""` | Optional output path to write JSON audit report |
+| `quiet` | `false` | Hide `info`-level findings from logs and annotations |
+| `annotations` | `true` | Emit inline GitHub workflow annotations (`::error`, `::warning`, `::notice`) |
+| `summary` | `true` | Write Markdown audit summary to `$GITHUB_STEP_SUMMARY` |
+| `allow-empty` | `false` | Succeed instead of failing if no `SKILL.md` files are found |
+
+### Action Outputs
+
+| Output | Description |
+| --- | --- |
+| `verdict` | Overall verdict (`PASS`, `WARN`, or `FAIL`) |
+| `trust-score` | Lowest Trust Score across scanned skills (`0`–`100`) |
+| `skills-count` | Number of skill bundles audited |
+| `critical-count` | Count of `critical` findings |
+| `high-count` | Count of `high` findings |
+| `medium-count` | Count of `medium` findings |
+| `low-count` | Count of `low` findings |
+| `info-count` | Count of `info` findings |
+| `findings-count` | Total findings across all severities |
+| `sarif-file` | Path to generated SARIF file (if enabled) |
+| `json-file` | Path to generated JSON file (if enabled) |
+
+---
+
+## Quick Start (CLI)
 
 ```bash
 git clone https://github.com/md1qamar/skillvet.git
@@ -67,6 +143,7 @@ node dist/cli.js . --fail-on high
 - [`src/scanner.ts`](./src/scanner.ts) — Recursive skill tree discovery, trust scoring, and exit-threshold evaluator
 - [`src/formatters.ts`](./src/formatters.ts) — Terminal, JSON, and SARIF v2.1.0 output formatters
 - [`src/cli.ts`](./src/cli.ts) — CLI entrypoint
+- [`src/action.ts`](./src/action.ts) & [`action.yml`](./action.yml) — GitHub Marketplace Action runner (Node 24, workflow annotations, step summaries, and outputs)
 
 ---
 

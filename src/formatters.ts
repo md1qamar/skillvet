@@ -44,9 +44,10 @@ export function formatTextReport(report: TreeReport, quiet = false): string {
 /**
  * Formats a TreeReport as SARIF v2.1.0 for GitHub Code Scanning CI.
  */
-export function formatSarifReport(report: TreeReport): string {
+export function formatSarifReport(report: TreeReport, basePath?: string): string {
   const rulesMap = new Map<string, { id: string; shortDescription: { text: string } }>();
   const results = [];
+  const relativeRoot = basePath ? path.resolve(basePath) : report.rootPath;
 
   for (const skill of report.skills) {
     for (const f of skill.findings) {
@@ -57,7 +58,7 @@ export function formatSarifReport(report: TreeReport): string {
         });
       }
       const absFile = path.join(skill.skillDir, f.file);
-      const uri = path.relative(report.rootPath, absFile).replace(/\\/g, '/') || f.file;
+      const uri = path.relative(relativeRoot, absFile).replace(/\\/g, '/') || f.file;
       results.push({
         ruleId: f.ruleId,
         level: SARIF_LEVEL[f.severity],
@@ -82,7 +83,7 @@ export function formatSarifReport(report: TreeReport): string {
         tool: {
           driver: {
             name: 'skillvet',
-            version: '0.1.0',
+            version: '0.2.0',
             rules: [...rulesMap.values()],
           },
         },

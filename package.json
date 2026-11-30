@@ -1,6 +1,6 @@
 {
   "name": "skillvet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pre-install security scanner, broken-reference auditor, token-budget profiler, and cross-agent spec linter for SKILL.md agent skills.",
   "type": "module",
   "main": "./dist/index.js",

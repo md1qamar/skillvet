@@ -1,3 +1,4 @@
+export { formatStepSummary, formatWorkflowAnnotation, runAction } from './action.js';
 export { lintFrontmatter, parseFrontmatter } from './frontmatter.js';
 export { formatSarifReport, formatTextReport } from './formatters.js';
 export { auditSkillReferences } from './refAuditor.js';

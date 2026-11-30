@@ -3,7 +3,7 @@ import { formatSarifReport, formatTextReport } from './formatters.js';
 import { shouldFailExit, vetSkillTree } from './scanner.js';
 import type { VetCliOptions } from './types.js';
 
-const HELP_TEXT = `skillvet v0.1.0 — Pre-install security, spec & reference auditor for SKILL.md agent skills
+const HELP_TEXT = `skillvet v0.2.0 — Pre-install security, spec & reference auditor for SKILL.md agent skills
 
 Usage:
   skillvet [path] [options]
@@ -61,7 +61,7 @@ export function main(argv = process.argv.slice(2)): number {
     return 0;
   }
   if (parsed === 'version') {
-    console.log('0.1.0');
+    console.log('0.2.0');
     return 0;
   }
 

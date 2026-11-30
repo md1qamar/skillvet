@@ -1,0 +1,68 @@
+name: 'SkillVet — Agent Skill Security & Spec Linter'
+author: 'md1qamar'
+description: 'Audit SKILL.md agent skills for prompt injection, broken links, token bloat, and spec compliance.'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  path:
+    description: 'Path to a SKILL.md file, skill folder, or repository tree to audit'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Minimum severity threshold to fail the workflow (critical, high, medium, none)'
+    required: false
+    default: 'high'
+  sarif-file:
+    description: 'Optional output path for SARIF v2.1.0 report (for GitHub Code Scanning)'
+    required: false
+    default: ''
+  json-file:
+    description: 'Optional output path for JSON audit report'
+    required: false
+    default: ''
+  quiet:
+    description: 'Hide info-level findings from logs and annotations (true or false)'
+    required: false
+    default: 'false'
+  annotations:
+    description: 'Emit inline GitHub workflow annotations on findings (true or false)'
+    required: false
+    default: 'true'
+  summary:
+    description: 'Write a Markdown audit summary to the workflow job summary (true or false)'
+    required: false
+    default: 'true'
+  allow-empty:
+    description: 'Succeed instead of failing when no SKILL.md files are found (true or false)'
+    required: false
+    default: 'false'
+
+outputs:
+  verdict:
+    description: 'Overall SkillVet verdict (PASS, WARN, or FAIL)'
+  trust-score:
+    description: 'Lowest Trust Score across scanned skills (0-100)'
+  skills-count:
+    description: 'Number of skill bundles discovered and audited'
+  critical-count:
+    description: 'Total critical-severity findings'
+  high-count:
+    description: 'Total high-severity findings'
+  medium-count:
+    description: 'Total medium-severity findings'
+  low-count:
+    description: 'Total low-severity findings'
+  info-count:
+    description: 'Total info-severity findings'
+  findings-count:
+    description: 'Total findings across all severities'
+  sarif-file:
+    description: 'Path to generated SARIF file, if sarif-file input was provided'
+  json-file:
+    description: 'Path to generated JSON report, if json-file input was provided'
+
+runs:
+  using: 'node24'
+  main: 'dist/action.js'
